@@ -669,8 +669,28 @@ html:not(.js) .badge-picker { display: none; }
   color: #fff;
 }
 .card-accent .lead { color: rgba(255, 255, 255, .78); }
+/* A kártyát a szomszédja magasságára nyújtja a rács, ezért lazább tipográfia tölti ki */
+.card-accent h3 { margin-bottom: 18px; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.12; }
+.card-accent .lead { margin-bottom: 30px; font-size: 18.5px; line-height: 1.65; }
+.card-accent .actions { gap: 12px; }
+.card-accent .btn { padding: 11px 16px 11px 18px; font-size: 16px; }
 .accent-copy { position: relative; z-index: 1; }
-.note { margin: 18px 0 0; color: rgba(255, 255, 255, .62); font-size: 13px; }
+/* Kézzel rajzolt csapat a kártya alján, középen üres hely neked */
+.card-accent { --px: 40px; --pb: 44px; display: flex; flex-direction: column; }
+.card-accent .crowd { width: calc(100% + 2 * var(--px)); max-width: none; margin: auto calc(-1 * var(--px)) calc(-1 * var(--pb)); padding-top: 28px; color: #f5f3ff; }
+.crowd .f { fill: #3a2d8c; }
+.crowd .shirt { fill: var(--c); }
+.crowd .hair { fill: #1a1238; }
+.crowd .bow { fill: #ff8a5c; }
+.crowd .blush { fill: #ff8a5c; stroke: none; opacity: .55; }
+.crowd .slot-line { stroke: #c4b5fd; stroke-dasharray: 5 6; }
+.crowd .pop { transition: transform .7s cubic-bezier(.2, .8, .3, 1.15), opacity .4s ease; transition-delay: calc(var(--i) * 120ms + 250ms); }
+.js-ready .card-accent:not(.is-in) .crowd .pop { opacity: 0; transform: translateY(70px); }
+@media (prefers-reduced-motion: no-preference) {
+  .card-accent.is-in .crowd .slot-line { animation: march 14s linear 1.4s infinite; }
+}
+@keyframes march { to { stroke-dashoffset: -110; } }
+.note { margin: 26px 0 0; color: rgba(255, 255, 255, .62); font-size: 14px; line-height: 1.6; }
 
 /* ---------- Lábléc ---------- */
 .site-footer { margin-top: 88px; padding: 48px 0 40px; border-top: 1px solid var(--border); }
@@ -735,6 +755,7 @@ html:not(.js) .badge-picker { display: none; }
   .hero-copy { padding: 0 20px 36px; }
   .section { margin-top: 56px; }
   .card { padding: 30px 22px; }
+  .card-accent { --px: 22px; --pb: 30px; }
   .js-ready .asym { padding-top: 46px; }
   .manifesto { padding: 4px 22px; }
   .values, .tips { grid-template-columns: minmax(0, 1fr); }
