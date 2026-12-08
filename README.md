@@ -13,7 +13,7 @@ Magyar nyelvű kiáltvány és útikalauz arról, hogyan dolgozzunk AI-jal úgy,
 - **Útikalauz:** négy célcsoport, mindegyiknek hat konkrét tipp és egy „kerüld” lista
 - **Eszközök:** figyelem-mérleg, küldés előtti ellenőrzőlista, kedves visszajelzés-sablonok
 - **[`agents/KEZJEGY.md`](agents/KEZJEGY.md):** szabálycsomag kódoló ügynököknek (AGENTS.md, CLAUDE.md)
-- **Jelvény** README-be és blogba
+- **Jelvények** README-be és blogba: négy méret és elrendezés, sötét és világos színben, SVG-ben és PNG-ben
 
  
  
@@ -24,13 +24,16 @@ index.html              az oldal
 assets/style.css        stílus (világos és sötét téma)
 assets/app.js           téma, fülek, mérleg, ellenőrzőlista, másolás
 assets/favicon.svg      ikon
-badge.svg               jelvény
+badge.svg               alapjelvény
+badges/                 jelvényváltozatok (SVG és 2× PNG)
 agents/KEZJEGY.md       ügynökszabályok
 .github/ISSUE_TEMPLATE  aláírás-sablon
 404.html, .nojekyll     GitHub Pages segédfájlok
 ```
 
 Az oldal nem használ keretrendszert, sütit, követőkódot vagy külső betűtípust. Ha telepítve van az Inter betűtípus, azt használja, egyébként a rendszer betűtípusát.
+
+Ha módosítod a `style.css`-t vagy az `app.js`-t, írd át a `?v=` értékét az `index.html`-ben. A GitHub Pages 10 percig gyorsítótárazza a fájlokat, és enélkül a látogatók böngészője az új oldalt a régi stíluslappal is összerakhatja.
 
 ## Forrás és licenc
 
