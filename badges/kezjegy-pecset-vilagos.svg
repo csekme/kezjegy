@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Kézjegy: ember nézte át">
+  <title>Kézjegy: ember nézte át</title>
+  <circle cx="60" cy="60" r="58" fill="#fff"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#6d4cff" stroke-width="2"/>
+  <circle cx="60" cy="60" r="31" fill="#f0ebff" stroke="#6d4cff" stroke-width="1.5"/>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="#d4d4d8"/>
+  <g transform="translate(29.1 25.3) scale(1.9)" fill="none" stroke="#6d4cff" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20.5c2.2-4.6 3.9-8.4 5.2-8.4 1.4 0-.8 7 1.2 7 1.6 0 2.4-4.4 3.7-4.4 1.1 0 .5 3.5 1.8 3.5 1.2 0 2.5-1.3 3.6-2.4" stroke-width="1.7"/><path d="M8 24.5h16" stroke-opacity=".55" stroke-width="1.3"/></g>
+  <g transform="rotate(-10 60 60)" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" font-weight="bold" fill="#6d4cff" text-anchor="middle">
+    <text x="63.85" y="18.18" transform="rotate(5.26 63.85 18.18)">K</text>
+    <text x="74.45" y="20.56" transform="rotate(20.12 74.45 20.56)">É</text>
+    <text x="83.75" y="25.36" transform="rotate(34.44 83.75 25.36)">Z</text>
+    <text x="91.16" y="31.83" transform="rotate(47.89 91.16 31.83)">J</text>
+    <text x="96.83" y="39.81" transform="rotate(61.27 96.83 39.81)">E</text>
+    <text x="100.82" y="50.13" transform="rotate(76.40 100.82 50.13)">G</text>
+    <text x="101.98" y="61.40" transform="rotate(91.90 101.98 61.40)">Y</text>
+    <text x="98.39" y="77.04" transform="rotate(113.94 98.39 77.04)">·</text>
+    <text x="89.38" y="90.01" transform="rotate(135.61 89.38 90.01)">E</text>
+    <text x="79.93" y="96.97" transform="rotate(151.68 79.93 96.97)">M</text>
+    <text x="68.53" y="101.12" transform="rotate(168.28 68.53 101.12)">B</text>
+    <text x="57.74" y="101.94" transform="rotate(183.08 57.74 101.94)">E</text>
+    <text x="47.01" y="99.94" transform="rotate(198.02 47.01 99.94)">R</text>
+    <text x="31.00" y="90.38" transform="rotate(223.68 31.00 90.38)">N</text>
+    <text x="23.98" y="81.60" transform="rotate(239.05 23.98 81.60)">É</text>
+    <text x="19.76" y="72.02" transform="rotate(253.37 19.76 72.02)">Z</text>
+    <text x="18.03" y="61.69" transform="rotate(267.69 18.03 61.69)">T</text>
+    <text x="18.91" y="51.31" transform="rotate(281.94 18.91 51.31)">E</text>
+    <text x="26.21" y="35.05" transform="rotate(306.44 26.21 35.05)">Á</text>
+    <text x="33.75" y="27.21" transform="rotate(321.33 33.75 27.21)">T</text>
+    <text x="47.71" y="19.84" transform="rotate(342.99 47.71 19.84)">·</text>
+  </g>
+</svg>

@@ -23,18 +23,25 @@
     root.setAttribute('data-theme', choice);
     root.setAttribute('data-mode', dark ? 'dark' : 'light');
     if (themeMeta) themeMeta.setAttribute('content', dark ? '#0b0b0d' : '#f4f4f5');
-    $$('.theme-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-choice') === choice));
-    });
+    if (themeToggle) {
+      var label = 'Megjelenés: ' + THEME_LABELS[choice];
+      themeToggle.setAttribute('aria-label', label);
+      themeToggle.title = label;
+    }
   }
+  var THEME_ORDER = ['system', 'light', 'dark'];
+  var THEME_LABELS = { system: 'rendszer szerint', light: 'világos', dark: 'sötét' };
+  var themeToggle = $('[data-theme-toggle]');
+  if (THEME_ORDER.indexOf(themeChoice) === -1) themeChoice = 'system';
   applyTheme(themeChoice);
-  $$('.theme-switch button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      themeChoice = b.getAttribute('data-theme-choice');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      themeChoice = THEME_ORDER[(THEME_ORDER.indexOf(themeChoice) + 1) % THEME_ORDER.length];
       try { localStorage.setItem(THEME_KEY, themeChoice); } catch (e) {}
       applyTheme(themeChoice);
+      announce(THEME_LABELS[themeChoice].charAt(0).toUpperCase() + THEME_LABELS[themeChoice].slice(1) + ' megjelenés');
     });
-  });
+  }
   var onSchemeChange = function () { if (themeChoice === 'system') applyTheme('system'); };
   if (mq.addEventListener) mq.addEventListener('change', onSchemeChange);
   else if (mq.addListener) mq.addListener(onSchemeChange);
@@ -140,9 +147,8 @@
   });
 
   var site = new URL('./', location.href).href.replace(/\/$/, '');
-  $$('[data-site]').forEach(function (el) {
-    el.textContent = el.getAttribute('data-site').split('{SITE}').join(site);
-  });
+  function fillSite(el) { el.textContent = el.getAttribute('data-site').split('{SITE}').join(site); }
+  $$('[data-site]').forEach(fillSite);
 
   /* ---------- Másolás ---------- */
   function copyText(text) {
@@ -164,31 +170,94 @@
     ta.remove();
     return ok;
   }
+  // A képet PNG-ként teszi a vágólapra (Slack, Google Docs, e-mail). Csak HTTPS-en vagy localhoston működik.
+  function copyImage(url) {
+    if (!(window.isSecureContext && navigator.clipboard && navigator.clipboard.write && window.ClipboardItem)) return Promise.resolve(false);
+    var png = fetch(url).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.blob();
+    }).then(function (b) { return b.type === 'image/png' ? b : new Blob([b], { type: 'image/png' }); });
+    return navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]).then(function () { return true; }, function () { return false; });
+  }
+  function copyFeedback(btn, ok, failMsg) {
+    var label = btn.getAttribute('data-label') || 'Másolás';
+    var txt = $('.btn-text', btn);
+    if (ok) {
+      btn.classList.add('copied');
+      btn.setAttribute('aria-label', 'Másolva');
+      if (txt) txt.textContent = 'Másolva';
+      announce('Vágólapra másolva');
+    } else {
+      announce(failMsg);
+    }
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function () {
+      btn.classList.remove('copied');
+      btn.setAttribute('aria-label', label);
+      if (txt) txt.textContent = label;
+    }, 1600);
+  }
   document.addEventListener('click', function (e) {
     var btn = e.target.closest('[data-copy]');
-    if (!btn) return;
-    var src = document.querySelector(btn.getAttribute('data-copy'));
-    if (!src) return;
-    var text = (src.innerText || src.textContent).trim();
-    copyText(text).then(function (ok) {
-      var label = btn.getAttribute('data-label') || 'Másolás';
-      var txt = $('.btn-text', btn);
-      if (ok) {
-        btn.classList.add('copied');
-        btn.setAttribute('aria-label', 'Másolva');
-        if (txt) txt.textContent = 'Másolva';
-        announce('Vágólapra másolva');
-      } else {
-        announce('A másolás nem sikerült, jelöld ki kézzel.');
-      }
-      clearTimeout(btn._t);
-      btn._t = setTimeout(function () {
-        btn.classList.remove('copied');
-        btn.setAttribute('aria-label', label);
-        if (txt) txt.textContent = label;
-      }, 1600);
-    });
+    if (btn) {
+      var src = document.querySelector(btn.getAttribute('data-copy'));
+      if (!src) return;
+      copyText((src.innerText || src.textContent).trim()).then(function (ok) {
+        copyFeedback(btn, ok, 'A másolás nem sikerült, jelöld ki kézzel.');
+      });
+      return;
+    }
+    var imgBtn = e.target.closest('[data-copy-image]');
+    if (imgBtn) {
+      var link = document.querySelector(imgBtn.getAttribute('data-copy-image'));
+      if (!link) return;
+      copyImage(link.href).then(function (ok) {
+        copyFeedback(imgBtn, ok, 'A kép másolása itt nem működik. Töltsd le PNG-ben.');
+      });
+    }
   });
+
+  /* ---------- Jelvényválasztó ---------- */
+  var badgeImg = $('#badge-img');
+  if (badgeImg) {
+    var badge = { layout: 'kicsi', style: 'sotet' };
+    var updateBadge = function () {
+      var base = 'badges/kezjegy-' + badge.layout + '-' + badge.style;
+      var size = $('[data-badge-layout="' + badge.layout + '"]');
+      badgeImg.src = base + '.svg';
+      badgeImg.width = +size.getAttribute('data-w');
+      badgeImg.height = +size.getAttribute('data-h');
+      $('#badge-svg').href = base + '.svg';
+      $('#badge-png').href = base + '.png';
+      var md = $('#badge-md');
+      md.setAttribute('data-site', '[![Kézjegy: ember nézte át]({SITE}/' + base + '.svg)]({SITE})');
+      fillSite(md);
+    };
+    // Rádiógomb-csoport: kattintás vagy nyilak, mindig egy kijelölt elem
+    $$('.badge-picker [role="radiogroup"]').forEach(function (group) {
+      var radios = $$('[role="radio"]', group);
+      var pick = function (r, focus) {
+        radios.forEach(function (x) {
+          var on = x === r;
+          x.setAttribute('aria-checked', String(on));
+          x.tabIndex = on ? 0 : -1;
+        });
+        if (focus) r.focus();
+        if (r.hasAttribute('data-badge-layout')) badge.layout = r.getAttribute('data-badge-layout');
+        else badge.style = r.getAttribute('data-badge-style');
+        updateBadge();
+      };
+      radios.forEach(function (r, i) {
+        r.addEventListener('click', function () { pick(r, false); });
+        r.addEventListener('keydown', function (e) {
+          var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          pick(radios[(i + step + radios.length) % radios.length], true);
+        });
+      });
+    });
+  }
 
   /* ---------- Figyelem-mérleg ---------- */
   var calc = $('#merleg');
@@ -326,5 +395,24 @@
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     reveals.forEach(function (el) { io.observe(el); });
+
+    // A jelenet animációja csak akkor indul, amikor a rajz nagyrészt látszik.
+    var playIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-playing'); playIo.unobserve(en.target); }
+      });
+    }, { threshold: 0.5 });
+    $$('[data-play]').forEach(function (el) { playIo.observe(el); });
+
+    // „Újabb adag”: a jelenet animációját elölről indítja.
+    var pileBtn = $('[data-replay-pile]');
+    var pileScene = $('.scene[data-play]');
+    if (pileBtn && pileScene) {
+      pileBtn.addEventListener('click', function () {
+        pileScene.classList.remove('is-playing');
+        void pileScene.offsetWidth;
+        pileScene.classList.add('is-playing');
+      });
+    }
   }
 })();
